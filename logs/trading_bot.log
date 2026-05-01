@@ -79,3 +79,29 @@
 2026-05-01 20:15:30 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1777646730278}
 2026-05-01 20:15:30 | DEBUG    | Response 200 | body: {"orderId":13096770081,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"8BKGpjxMUfkCTh4zOEMhvc","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1777646731030}
 2026-05-01 20:15:30 | INFO     | Order accepted | orderId=13096770081 status=NEW executedQty=0.0000 avgPrice=0.00
+2026-05-01 20:22:07 | INFO     | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=None stop=None
+2026-05-01 20:22:07 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1777647127312}
+2026-05-01 20:22:07 | DEBUG    | Response 200 | body: {"orderId":13096784959,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"OJ4NfeI7LZKOqCEVjdXisz","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1777647127728}
+2026-05-01 20:22:07 | INFO     | Order accepted | orderId=13096784959 status=NEW executedQty=0.0000 avgPrice=0.00
+2026-05-01 20:22:12 | WARNING  | Validation error: Price is required for STOP_MARKET orders.
+2026-05-01 20:22:22 | WARNING  | Validation error: Price is required for STOP_MARKET orders.
+2026-05-01 20:22:28 | WARNING  | Validation error: Price is required for LIMIT orders.
+2026-05-01 20:22:34 | WARNING  | Validation error: Invalid side 'INVALID'. Must be one of: BUY, SELL.
+2026-05-01 20:22:39 | WARNING  | Validation error: Quantity must be greater than 0, got '-1'.
+2026-05-01 20:23:37 | WARNING  | Validation error: Price is required for STOP_MARKET orders.
+2026-05-01 20:24:09 | INFO     | Placing SELL STOP_MARKET order | symbol=BTCUSDT qty=0.01 price=None stop=25000
+2026-05-01 20:24:09 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP_MARKET', 'quantity': '0.01', 'stopPrice': '25000', 'timestamp': 1777647249485}
+2026-05-01 20:24:09 | DEBUG    | Response 400 | body: {"code":-4120,"msg":"Order type not supported for this endpoint. Please use the Algo Order API endpoints instead."}
+2026-05-01 20:24:09 | ERROR    | Order failed — Binance API error -4120: Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-01 20:25:37 | INFO     | Placing SELL STOP order | symbol=BTCUSDT qty=0.01 price=24900 stop=25000
+2026-05-01 20:25:37 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'STOP', 'quantity': '0.01', 'price': '24900', 'stopPrice': '25000', 'timeInForce': 'GTC', 'timestamp': 1777647337820}
+2026-05-01 20:25:38 | DEBUG    | Response 400 | body: {"code":-4120,"msg":"Order type not supported for this endpoint. Please use the Algo Order API endpoints instead."}
+2026-05-01 20:25:38 | ERROR    | Order failed — Binance API error -4120: Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-01 20:26:16 | INFO     | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=None stop=None
+2026-05-01 20:26:16 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1777647376903}
+2026-05-01 20:26:17 | DEBUG    | Response 200 | body: {"orderId":13096794872,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"ylUA6cO4J3V6NGuHybzb6d","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1777647377291}
+2026-05-01 20:26:17 | INFO     | Order accepted | orderId=13096794872 status=NEW executedQty=0.0000 avgPrice=0.00
+2026-05-01 20:26:17 | INFO     | Placing BUY LIMIT order | symbol=BTCUSDT qty=0.01 price=30000 stop=None
+2026-05-01 20:26:17 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': '0.01', 'price': '30000', 'timeInForce': 'GTC', 'timestamp': 1777647377377}
+2026-05-01 20:26:17 | DEBUG    | Response 200 | body: {"orderId":13096794884,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"NEp8l9L2JY3bgbbXPneXUM","price":"30000.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"LIMIT","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"LIMIT","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1777647377738}
+2026-05-01 20:26:17 | INFO     | Order accepted | orderId=13096794884 status=NEW executedQty=0.0000 avgPrice=0.00

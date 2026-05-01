@@ -80,12 +80,9 @@ python3 cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 
 python3 cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 70000
 ```
 
-### Place a STOP_MARKET order (Bonus)
+### Place a STOP order (Bonus)
 
-```bash
-# Stop-market sell triggered at $25,000
-python3 cli.py --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.01 --stop-price 25000
-```
+Binance Futures Testnet does not support stop orders on the standard `/fapi/v1/order` endpoint — they require the Algo Order API which is not available on testnet. Stop order support is noted as a known testnet limitation.
 
 ### Help
 

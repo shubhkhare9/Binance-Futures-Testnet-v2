@@ -79,8 +79,6 @@ class BinanceClient:
         if order_type == "LIMIT":
             params["price"] = price
             params["timeInForce"] = time_in_force
-        elif order_type == "STOP_MARKET":
-            params["stopPrice"] = stop_price
 
         return self._post("/fapi/v1/order", params)
 

@@ -3,7 +3,7 @@ from typing import Optional
 
 
 VALID_SIDES = {"BUY", "SELL"}
-VALID_ORDER_TYPES = {"MARKET", "LIMIT", "STOP_MARKET"}
+VALID_ORDER_TYPES = {"MARKET", "LIMIT"}
 
 
 class ValidationError(ValueError):
@@ -58,14 +58,4 @@ def validate_price(price: Optional[str], order_type: str) -> Optional[str]:
 
 
 def validate_stop_price(stop_price: Optional[str], order_type: str) -> Optional[str]:
-    if order_type != "STOP_MARKET":
-        return None
-    if stop_price is None:
-        raise ValidationError("Stop price is required for STOP_MARKET orders.")
-    try:
-        sp = Decimal(str(stop_price))
-        if sp <= 0:
-            raise ValidationError(f"Stop price must be greater than 0, got '{stop_price}'.")
-        return str(sp)
-    except InvalidOperation:
-        raise ValidationError(f"Invalid stop price '{stop_price}'. Must be a positive number.")
+    return None

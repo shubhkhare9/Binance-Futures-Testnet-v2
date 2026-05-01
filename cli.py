@@ -74,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--symbol",     "-s", required=True,  help="Trading pair, e.g. BTCUSDT")
     parser.add_argument("--side",             required=True,  help="BUY or SELL")
-    parser.add_argument("--type",       "-t", required=True,  help="MARKET, LIMIT, or STOP_MARKET")
+    parser.add_argument("--type",       "-t", required=True,  help="MARKET or LIMIT")
     parser.add_argument("--quantity",   "-q", required=True,  help="Order quantity")
     parser.add_argument("--price",      "-p", default=None,   help="Limit price (required for LIMIT)")
     parser.add_argument("--stop-price",       default=None,   dest="stop_price",
