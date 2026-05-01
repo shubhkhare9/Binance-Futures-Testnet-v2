@@ -16,7 +16,7 @@ trading_bot/
 │   └── logging_config.py  # Rotating file + console logging
 ├── logs/                  # Auto-created on first run
 │   └── trading_bot.log
-├── cli.py                 # Typer CLI entry point
+├── cli.py                 # CLI entry point (argparse)
 ├── .env.example
 ├── requirements.txt
 └── README.md
@@ -64,33 +64,33 @@ All commands are run from the `trading_bot/` directory.
 
 ```bash
 # Buy 0.01 BTC at market price
-python cli.py order --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+python3 cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
 
 # Sell 0.01 BTC at market price
-python cli.py order --symbol BTCUSDT --side SELL --type MARKET --quantity 0.01
+python3 cli.py --symbol BTCUSDT --side SELL --type MARKET --quantity 0.01
 ```
 
 ### Place a LIMIT order
 
 ```bash
 # Buy 0.01 BTC at $30,000
-python cli.py order --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 30000
+python3 cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 30000
 
 # Sell 0.01 BTC at $70,000
-python cli.py order --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 70000
+python3 cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price 70000
 ```
 
 ### Place a STOP_MARKET order (Bonus)
 
 ```bash
 # Stop-market sell triggered at $25,000
-python cli.py order --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.01 --stop-price 25000
+python3 cli.py --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.01 --stop-price 25000
 ```
 
 ### Help
 
 ```bash
-python cli.py order --help
+python3 cli.py --help
 ```
 
 ---
