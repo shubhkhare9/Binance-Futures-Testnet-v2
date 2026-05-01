@@ -58,3 +58,11 @@
 2026-05-01 20:10:58 | WARNING  | Validation error: Price is required for LIMIT orders.
 2026-05-01 20:11:04 | WARNING  | Validation error: Invalid side 'HOLD'. Must be one of: SELL, BUY.
 2026-05-01 20:11:09 | WARNING  | Validation error: Quantity must be greater than 0, got '-5'.
+2026-05-01 20:13:09 | WARNING  | Validation error: Price is required for LIMIT orders.
+2026-05-01 20:13:17 | WARNING  | Validation error: Price is required for LIMIT orders.
+2026-05-01 20:13:17 | WARNING  | Validation error: Invalid side 'HOLD'. Must be one of: SELL, BUY.
+2026-05-01 20:13:17 | WARNING  | Validation error: Quantity must be greater than 0, got '-5'.
+2026-05-01 20:13:18 | INFO     | Placing BUY MARKET order | symbol=BTCUSDT qty=0.01 price=None stop=None
+2026-05-01 20:13:18 | DEBUG    | POST /fapi/v1/order | params: {'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1777646598019}
+2026-05-01 20:13:18 | DEBUG    | Response 200 | body: {"orderId":13096764641,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"8Y7Ov4eAoKCgxVFtr2SeSX","price":"0.00","avgPrice":"0.00","origQty":"0.0100","executedQty":"0.0000","cumQty":"0.0000","cumQuote":"0.000000","timeInForce":"GTC","type":"MARKET","reduceOnly":false,"closePosition":false,"side":"BUY","positionSide":"BOTH","stopPrice":"0.00","workingType":"CONTRACT_PRICE","priceProtect":false,"origType":"MARKET","priceMatch":"NONE","selfTradePreventionMode":"EXPIRE_MAKER","goodTillDate":0,"updateTime":1777646598503}
+2026-05-01 20:13:18 | INFO     | Order accepted | orderId=13096764641 status=NEW executedQty=0.0000 avgPrice=0.00

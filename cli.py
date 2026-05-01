@@ -86,6 +86,23 @@ def main():
     parser = build_parser()
     args = parser.parse_args()
 
+    # Validate before printing anything or hitting the API
+    try:
+        from bot.validators import (
+            validate_symbol, validate_side, validate_order_type,
+            validate_quantity, validate_price, validate_stop_price,
+        )
+        validate_symbol(args.symbol)
+        validate_side(args.side)
+        validate_order_type(args.type)
+        validate_quantity(args.quantity)
+        validate_price(args.price, args.type.upper())
+        validate_stop_price(args.stop_price, args.type.upper())
+    except ValidationError as exc:
+        console.print(f"[bold red]Validation error:[/] {exc}")
+        logger.warning("Validation error: %s", exc)
+        sys.exit(1)
+
     _print_order_summary(args)
     api_key, api_secret = _get_credentials()
 
