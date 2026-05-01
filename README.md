@@ -84,6 +84,19 @@ python3 cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.01 --price
 
 Binance Futures Testnet does not support stop orders on the standard `/fapi/v1/order` endpoint — they require the Algo Order API which is not available on testnet. Stop order support is noted as a known testnet limitation.
 
+### Enhanced CLI UX (Bonus)
+
+```bash
+# Confirmation prompt before every order (press y/n)
+python3 cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
+
+# Skip confirmation with --yes flag
+python3 cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01 --yes
+
+# Show version
+python3 cli.py --version
+```
+
 ### Help
 
 ```bash

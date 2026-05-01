@@ -5,6 +5,7 @@ import sys
 from dotenv import load_dotenv
 from rich.console import Console
 from rich.table import Table
+from rich.prompt import Confirm
 
 from bot.client import BinanceAPIError, BinanceClient
 from bot.logging_config import setup_logging
@@ -14,6 +15,8 @@ from bot.validators import ValidationError
 load_dotenv()
 logger = setup_logging()
 console = Console()
+
+VERSION = "1.0.0"
 
 
 def _get_credentials():
@@ -71,6 +74,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="cli.py",
         description="Place orders on Binance Futures Testnet (USDT-M)",
+        epilog=(
+            "Examples:\n"
+            "  python3 cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01\n"
+            "  python3 cli.py --symbol BTCUSDT --side BUY --type LIMIT --quantity 0.01 --price 30000\n"
+            "  python3 cli.py --symbol ETHUSDT --side SELL --type MARKET --quantity 0.1"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("--symbol",     "-s", required=True,  help="Trading pair, e.g. BTCUSDT")
     parser.add_argument("--side",             required=True,  help="BUY or SELL")
@@ -79,6 +89,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--price",      "-p", default=None,   help="Limit price (required for LIMIT)")
     parser.add_argument("--stop-price",       default=None,   dest="stop_price",
                         help="Stop price (required for STOP_MARKET)")
+    parser.add_argument("--yes",        "-y", action="store_true",
+                        help="Skip confirmation prompt")
+    parser.add_argument("--version",          action="version", version=f"%(prog)s {VERSION}")
     return parser
 
 
@@ -104,6 +117,12 @@ def main():
         sys.exit(1)
 
     _print_order_summary(args)
+
+    if not args.yes:
+        if not Confirm.ask("\nConfirm order?"):
+            console.print("[yellow]Order cancelled.[/]")
+            sys.exit(0)
+
     api_key, api_secret = _get_credentials()
 
     try:
