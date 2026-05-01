@@ -25,9 +25,9 @@ def setup_logging() -> logging.Logger:
     fh.setLevel(logging.DEBUG)
     fh.setFormatter(fmt)
 
-    # Console handler — INFO and above only
+    # Console handler — INFO and above, but exclude WARNING (validation noise)
     ch = logging.StreamHandler()
-    ch.setLevel(logging.INFO)
+    ch.setLevel(logging.ERROR)
     ch.setFormatter(fmt)
 
     logger.addHandler(fh)
