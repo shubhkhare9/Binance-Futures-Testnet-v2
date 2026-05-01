@@ -1,0 +1,21 @@
+# Credentials — never commit
+.env
+
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs directory is intentionally tracked (sample logs required by spec)
+# Do NOT add logs/ here

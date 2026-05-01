@@ -1,0 +1,122 @@
+import argparse
+import os
+import sys
+
+from dotenv import load_dotenv
+from rich.console import Console
+from rich.table import Table
+
+from bot.client import BinanceAPIError, BinanceClient
+from bot.logging_config import setup_logging
+from bot.orders import place_order
+from bot.validators import ValidationError
+
+load_dotenv()
+logger = setup_logging()
+console = Console()
+
+
+def _get_credentials():
+    api_key = os.getenv("BINANCE_API_KEY", "")
+    api_secret = os.getenv("BINANCE_API_SECRET", "")
+    if not api_key or not api_secret:
+        console.print(
+            "[bold red]Error:[/] BINANCE_API_KEY and BINANCE_API_SECRET must be set "
+            "in your environment or .env file."
+        )
+        sys.exit(1)
+    return api_key, api_secret
+
+
+def _print_order_summary(args):
+    table = Table(title="Order Request", show_header=False, min_width=40)
+    table.add_column("Field", style="cyan")
+    table.add_column("Value", style="white")
+    table.add_row("Symbol",   args.symbol.upper())
+    table.add_row("Side",     args.side.upper())
+    table.add_row("Type",     args.type.upper())
+    table.add_row("Quantity", args.quantity)
+    if args.price:
+        table.add_row("Price", args.price)
+    if args.stop_price:
+        table.add_row("Stop Price", args.stop_price)
+    console.print(table)
+
+
+def _print_order_response(response: dict):
+    table = Table(title="Order Response", show_header=False, min_width=40)
+    table.add_column("Field", style="cyan")
+    table.add_column("Value", style="green")
+    fields = [
+        ("Order ID",      "orderId"),
+        ("Symbol",        "symbol"),
+        ("Side",          "side"),
+        ("Type",          "type"),
+        ("Status",        "status"),
+        ("Quantity",      "origQty"),
+        ("Executed Qty",  "executedQty"),
+        ("Avg Price",     "avgPrice"),
+        ("Price",         "price"),
+        ("Stop Price",    "stopPrice"),
+        ("Time in Force", "timeInForce"),
+    ]
+    for label, key in fields:
+        val = response.get(key)
+        if val not in (None, "", "0", "0.00000000", "0.000", "0.00"):
+            table.add_row(label, str(val))
+    console.print(table)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="cli.py",
+        description="Place orders on Binance Futures Testnet (USDT-M)",
+    )
+    parser.add_argument("--symbol",     "-s", required=True,  help="Trading pair, e.g. BTCUSDT")
+    parser.add_argument("--side",             required=True,  help="BUY or SELL")
+    parser.add_argument("--type",       "-t", required=True,  help="MARKET, LIMIT, or STOP_MARKET")
+    parser.add_argument("--quantity",   "-q", required=True,  help="Order quantity")
+    parser.add_argument("--price",      "-p", default=None,   help="Limit price (required for LIMIT)")
+    parser.add_argument("--stop-price",       default=None,   dest="stop_price",
+                        help="Stop price (required for STOP_MARKET)")
+    return parser
+
+
+def main():
+    parser = build_parser()
+    args = parser.parse_args()
+
+    _print_order_summary(args)
+    api_key, api_secret = _get_credentials()
+
+    try:
+        with BinanceClient(api_key, api_secret) as client:
+            response = place_order(
+                client=client,
+                symbol=args.symbol,
+                side=args.side,
+                order_type=args.type,
+                quantity=args.quantity,
+                price=args.price,
+                stop_price=args.stop_price,
+            )
+        _print_order_response(response)
+        console.print("\n[bold green]✓ Order placed successfully![/]")
+
+    except ValidationError as exc:
+        console.print(f"\n[bold red]Validation error:[/] {exc}")
+        logger.warning("Validation error: %s", exc)
+        sys.exit(1)
+    except BinanceAPIError as exc:
+        console.print(f"\n[bold red]API error {exc.code}:[/] {exc.message}")
+        sys.exit(1)
+    except (ConnectionError, TimeoutError) as exc:
+        console.print(f"\n[bold red]Network error:[/] {exc}")
+        sys.exit(1)
+    except ValueError as exc:
+        console.print(f"\n[bold red]Configuration error:[/] {exc}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
